@@ -1,0 +1,19 @@
+.icon {
+  display: inline-flex;
+  filter: drop-shadow(0 4px 18px rgba(75, 163, 255, 0.35));
+}
+
+.sm {
+  width: 18px;
+  height: 18px;
+}
+
+.md {
+  width: 24px;
+  height: 24px;
+}
+
+.lg {
+  width: 32px;
+  height: 32px;
+}

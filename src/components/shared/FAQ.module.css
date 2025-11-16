@@ -1,0 +1,46 @@
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.item {
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(17, 24, 32, 0.7);
+  padding: var(--space-4);
+}
+
+.item[open] {
+  border-color: rgba(91, 169, 255, 0.6);
+}
+
+.summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  list-style: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.plus {
+  font-size: 1.5rem;
+  color: var(--color-muted);
+  transition: transform var(--transition-fast);
+}
+
+.item[open] .plus {
+  transform: rotate(45deg);
+  color: var(--color-blue);
+}
+
+.answer {
+  margin-top: var(--space-3);
+  color: var(--color-muted);
+}

@@ -1,0 +1,19 @@
+<svg width="320" height="80" viewBox="0 0 320 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="markSilver" x1="0" y1="0" x2="0" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F6F7" />
+      <stop offset="1" stop-color="#8A94A3" />
+    </linearGradient>
+    <linearGradient id="markBlue" x1="0" y1="0" x2="0" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4BA3FF" />
+      <stop offset="1" stop-color="#173D66" />
+    </linearGradient>
+  </defs>
+  <rect width="320" height="80" rx="20" fill="#111820" />
+  <g transform="translate(24 12)">
+    <path d="M0 52L18 18L36 52H0Z" fill="url(#markSilver)" stroke="#D7D9DE" stroke-opacity="0.65" stroke-width="2" />
+    <path d="M30 56L48 24L64 56H30Z" fill="url(#markBlue)" stroke="#88C5FF" stroke-width="2" />
+  </g>
+  <text x="110" y="46" fill="#F5F6F7" font-family="'Inter', 'SF Pro Display', sans-serif" font-size="30" letter-spacing="0.1em">PEAK WEB STUDIO</text>
+</svg>
+

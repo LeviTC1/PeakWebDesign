@@ -1,0 +1,107 @@
+.card {
+  --card-radius: 24px;
+  padding: clamp(var(--space-6), 5vw, var(--space-10));
+  border-radius: var(--card-radius);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(24, 28, 34, 0.9), rgba(12, 14, 20, 0.9));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  transition: transform var(--transition-medium), border-color var(--transition-medium), box-shadow var(--transition-medium);
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: calc(var(--card-radius) - 1px);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), transparent);
+  pointer-events: none;
+}
+
+.card[data-highlight='true'] {
+  border-color: rgba(79, 209, 255, 0.6);
+  transform: translateY(-4px);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 35px 120px rgba(0, 0, 0, 0.5);
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  font-size: 0.7rem;
+  color: var(--color-muted-strong);
+}
+
+.price {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  letter-spacing: 0.15em;
+  font-family: var(--font-display);
+  color: var(--color-text);
+}
+
+.description {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.footnote {
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-muted-strong);
+}
+
+.features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  z-index: 1;
+}
+
+.features li {
+  position: relative;
+  padding-left: var(--space-6);
+  color: var(--color-text);
+  font-size: 0.9rem;
+}
+
+.features li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #4fd1ff;
+  box-shadow: 0 0 16px rgba(79, 209, 255, 0.8);
+}
+
+.cta {
+  margin-top: auto;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: var(--space-5);
+    text-align: center;
+  }
+
+  .features li {
+    padding-left: 0;
+  }
+
+  .features li::before {
+    display: none;
+  }
+}

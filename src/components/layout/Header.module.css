@@ -1,0 +1,129 @@
+.shell {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding-block: var(--space-2);
+  background: rgba(12, 15, 22, 0.65);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.blur {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 50%, rgba(75, 163, 255, 0.2), transparent 60%);
+  opacity: 0.6;
+  filter: blur(80px);
+  z-index: -1;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.brand img {
+  width: 160px;
+  height: auto;
+}
+
+.nav {
+  display: none;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.link {
+  font-size: 0.78rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid transparent;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.link:hover {
+  color: var(--color-text);
+}
+
+.active {
+  color: var(--color-text);
+  border-color: rgba(75, 163, 255, 0.8);
+}
+
+.actions {
+  display: none;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.themeToggle {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 0.62rem;
+  color: var(--color-muted-strong);
+}
+
+.menu {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: grid;
+  place-items: center;
+}
+
+.menu span {
+  width: 18px;
+  height: 1.5px;
+  background: var(--color-text);
+  display: block;
+  transition: transform var(--transition-fast);
+}
+
+.menu span:nth-child(2) {
+  transform: translateY(4px);
+}
+
+.menuOpen span:first-child {
+  transform: rotate(45deg);
+}
+
+.menuOpen span:nth-child(2) {
+  transform: rotate(-45deg);
+}
+
+.navOpen {
+  position: absolute;
+  inset: 64px 16px auto;
+  background: rgba(11, 15, 22, 0.94);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4);
+  backdrop-filter: blur(20px);
+}
+
+@media (min-width: 900px) {
+  .nav {
+    display: flex;
+  }
+
+  .actions {
+    display: inline-flex;
+  }
+
+  .menu {
+    display: none;
+  }
+}

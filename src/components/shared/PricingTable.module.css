@@ -1,0 +1,72 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-4);
+}
+
+.strip {
+  display: flex;
+  overflow-x: auto;
+  gap: var(--space-3);
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--space-2);
+}
+
+.card {
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(18, 22, 28, 0.8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  scroll-snap-align: start;
+}
+
+.card[data-highlighted='true'] {
+  border-color: rgba(91, 169, 255, 0.6);
+  box-shadow: var(--shadow-hard);
+  background: rgba(24, 28, 34, 0.9);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  font-size: 0.7rem;
+  color: var(--color-muted-strong);
+}
+
+.price {
+  font-size: 2.4rem;
+  letter-spacing: 0.15em;
+}
+
+.description {
+  font-size: 0.95rem;
+  color: var(--color-muted);
+}
+
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--color-text);
+}
+
+.list li {
+  position: relative;
+  padding-left: var(--space-4);
+}
+
+.list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-blue);
+  box-shadow: 0 0 16px rgba(75, 163, 255, 0.6);
+}

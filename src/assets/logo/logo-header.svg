@@ -1,0 +1,18 @@
+<svg width="260" height="48" viewBox="0 0 260 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="headerSilver" x1="0" y1="0" x2="0" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F6F7" />
+      <stop offset="1" stop-color="#8A94A3" />
+    </linearGradient>
+    <linearGradient id="headerBlue" x1="0" y1="0" x2="0" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4BA3FF" />
+      <stop offset="1" stop-color="#173D66" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(0 4)">
+    <path d="M0 36L12 12L24 36H0Z" fill="url(#headerSilver)" stroke="#D7D9DE" stroke-opacity="0.6" stroke-width="1.4" />
+    <path d="M21 39L33 17L44 39H21Z" fill="url(#headerBlue)" stroke="#8BC7FF" stroke-width="1.4" />
+  </g>
+  <text x="60" y="32" fill="#F5F6F7" font-family="'Inter', 'SF Pro Display', sans-serif" font-size="22" letter-spacing="0.32em">PEAK WEB</text>
+  <text x="60" y="44" fill="#8A94A3" font-family="'Inter', 'SF Pro Display', sans-serif" font-size="12" letter-spacing="0.6em">STUDIO</text>
+</svg>

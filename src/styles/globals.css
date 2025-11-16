@@ -1,0 +1,79 @@
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+#root {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, rgba(75, 163, 255, 0.18), transparent 55%),
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.05), transparent 40%),
+    var(--color-bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+p {
+  color: var(--color-muted);
+  font-size: 1rem;
+}
+
+section {
+  position: relative;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+}
+
+.glass {
+  background: var(--gradient-glass);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(40px);
+}
+
+.aura {
+  position: relative;
+  isolation: isolate;
+}
+
+.aura::after {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle, rgba(75, 163, 255, 0.3), transparent 60%);
+  z-index: -1;
+  filter: blur(48px);
+  opacity: 0.4;
+}
+
+.fade-in {
+  animation: floatUp 600ms ease forwards;
+}
+
+.grid-sheen {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity: 0.35;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent, #000 40%, transparent);
+}

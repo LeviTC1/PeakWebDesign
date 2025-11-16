@@ -1,0 +1,59 @@
+.ctaRoot {
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: clamp(var(--space-6), 5vw, var(--space-12));
+  background: linear-gradient(135deg, rgba(79, 209, 255, 0.15), rgba(8, 12, 18, 0.85));
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45);
+  width: 100%;
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+}
+
+.textBlock {
+  flex: 1;
+  min-width: 0;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  font-size: 0.7rem;
+  color: var(--color-muted-strong);
+  margin-bottom: var(--space-2);
+}
+
+.title {
+  font-size: clamp(1.5rem, 3.2vw, 2.7rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin-bottom: var(--space-3);
+  word-break: break-word;
+  text-wrap: balance;
+}
+
+.description {
+  color: var(--color-muted);
+  max-width: 60ch;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: flex-start;
+}

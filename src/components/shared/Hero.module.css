@@ -1,0 +1,63 @@
+.hero {
+  padding-block: clamp(var(--space-12), 18vh, 180px);
+  position: relative;
+  overflow: hidden;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.copy h1 {
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-4);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.6em;
+  color: var(--color-muted-strong);
+  font-size: 0.7rem;
+}
+
+.lede {
+  font-size: 1.05rem;
+  color: var(--color-muted);
+  max-width: 52ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (max-width: 640px) {
+  .copy {
+    text-align: center;
+    align-items: center;
+  }
+
+  .actions {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .frame {
+    margin-top: var(--space-4);
+  }
+
+  .ridge {
+    justify-content: center;
+  }
+}
