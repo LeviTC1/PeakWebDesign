@@ -13,6 +13,8 @@
   min-height: auto;
   word-break: break-word;
   hyphens: auto;
+  color: inherit;
+  text-decoration: none;
 }
 
 .card::after {
@@ -34,6 +36,10 @@
 
 .card:hover::after {
   opacity: 1;
+}
+
+.clickable {
+  cursor: pointer;
 }
 
 .category {

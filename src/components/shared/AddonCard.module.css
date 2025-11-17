@@ -10,6 +10,14 @@
   min-height: auto;
   word-break: break-word;
   hyphens: auto;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-6px);
+  border-color: rgba(79, 209, 255, 0.35);
+  box-shadow: 0 28px 100px rgba(0, 0, 0, 0.5);
 }
 
 .title {
@@ -17,6 +25,13 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   line-height: 1.25;
+  transition: color 180ms ease, text-shadow 180ms ease;
+}
+
+.card:hover .title,
+.card:focus-within .title {
+  color: #e6f6ff;
+  text-shadow: 0 0 18px rgba(79, 209, 255, 0.45);
 }
 
 .price {

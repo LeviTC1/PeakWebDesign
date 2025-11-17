@@ -10,6 +10,7 @@ export type Project = {
   solution: string[]
   outcome: string
   image?: string
+  link?: string
 }
 
 export const projects: Project[] = [
@@ -29,6 +30,7 @@ export const projects: Project[] = [
     outcome:
       'A clean, intuitive interface that makes complex imagery approachable. Strong demonstration of modern frontend engineering and visual clarity.',
     image: spaceviewerImg,
+    link: 'https://spaceviewer.vercel.app/',
   },
   {
     category: 'Local Services',
@@ -47,6 +49,7 @@ export const projects: Project[] = [
     outcome:
       'A significantly more professional online presence, better enquiries, and a platform they can grow with.',
     image: darkpeakImg,
+    link: 'https://dark-peak-landscaping.vercel.app/',
   },
   {
     category: 'Your Launch',

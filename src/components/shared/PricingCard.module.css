@@ -29,9 +29,11 @@
   transform: translateY(-4px);
 }
 
-.card:hover {
+.card:hover,
+.card:focus-within {
   transform: translateY(-6px);
   box-shadow: 0 35px 120px rgba(0, 0, 0, 0.5);
+  border-color: rgba(79, 209, 255, 0.4);
 }
 
 .label {
@@ -50,6 +52,7 @@
   font-family: var(--font-display);
   color: var(--color-text);
   line-height: 1.2;
+  transition: color 200ms ease, text-shadow 200ms ease;
 }
 
 .description {
@@ -116,4 +119,9 @@
   .features li::before {
     display: none;
   }
+}
+.card:hover .price,
+.card:focus-within .price {
+  color: #e6f6ff;
+  text-shadow: 0 0 24px rgba(79, 209, 255, 0.5);
 }

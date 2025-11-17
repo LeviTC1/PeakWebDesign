@@ -78,7 +78,7 @@ export const About = () => {
       <Section title="Values" subtitle="Our principles are simple and non-negotiable.">
         <div className={styles.values}>
           {values.map((value) => (
-            <Card key={value.title} title={value.title} description={value.description} />
+            <Card key={value.title} title={value.title} description={value.description} className={styles.valueCard} />
           ))}
         </div>
       </Section>
