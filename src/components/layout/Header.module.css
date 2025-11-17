@@ -1,13 +1,13 @@
 .shell {
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 30;
   padding-block: var(--space-2);
   background: rgba(12, 15, 22, 0.65);
   backdrop-filter: blur(24px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   isolation: isolate;
-  overflow: hidden;
+  width: 100%;
 }
 
 .blur {
@@ -24,6 +24,16 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .inner {
+    padding-inline: var(--space-6);
+  }
 }
 
 .brand img {
@@ -31,7 +41,7 @@
   height: auto;
 }
 
-.nav {
+.desktopNav {
   display: none;
   align-items: center;
   gap: var(--space-4);
@@ -62,60 +72,140 @@
   gap: var(--space-3);
 }
 
-.themeToggle {
-  display: inline-flex;
-  gap: var(--space-2);
-  align-items: center;
-  text-transform: uppercase;
-  letter-spacing: 0.3em;
-  font-size: 0.62rem;
-  color: var(--color-muted-strong);
-}
-
 .menu {
   position: relative;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(20, 26, 33, 0.6);
+  backdrop-filter: blur(16px);
+  z-index: 60;
+  cursor: pointer;
 }
 
-.menu span {
-  width: 18px;
-  height: 1.5px;
-  background: var(--color-text);
-  display: block;
-  transition: transform var(--transition-fast);
+.menuIcon {
+  width: 24px;
+  height: 24px;
+  color: #fff;
 }
 
-.menu span:nth-child(2) {
-  transform: translateY(4px);
+@media (min-width: 640px) {
+  .menu {
+    width: 56px;
+    height: 56px;
+  }
+
+  .menuIcon {
+    width: 28px;
+    height: 28px;
+  }
 }
 
-.menuOpen span:first-child {
-  transform: rotate(45deg);
+.drawer {
+  position: fixed;
+  inset: 0;
+  background: #0d1218;
+  z-index: 50;
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
 }
 
-.menuOpen span:nth-child(2) {
-  transform: rotate(-45deg);
+.drawerOpen {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
-.navOpen {
-  position: absolute;
-  inset: 64px 16px auto;
-  background: rgba(11, 15, 22, 0.94);
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+.drawerPanel {
+  width: 100%;
+  min-height: 100vh;
+  background: #0d1218;
+  padding: calc(var(--space-10) + var(--space-6)) var(--space-6) var(--space-8);
   display: flex;
   flex-direction: column;
-  padding: var(--space-4);
-  backdrop-filter: blur(20px);
+  align-items: center;
+  transform: translateX(100%);
+  transition: transform 0.3s ease-out;
+  position: relative;
+}
+
+.drawerContent {
+  width: min(420px, 90vw);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 100%;
+  justify-content: flex-start;
+  margin: 0 auto;
+}
+
+.drawerPanelOpen {
+  transform: translateX(0);
+}
+
+.closeButton {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0c1117;
+}
+
+.closeButton svg {
+  width: 20px;
+  height: 20px;
+  color: #fff;
+}
+
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.mobileLink {
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.82rem;
+}
+
+.mobileLink:hover {
+  color: var(--color-text);
+}
+
+.mobileActive {
+  color: var(--color-text);
+  border-color: rgba(79, 209, 255, 0.5);
+}
+
+.mobileCtas {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
 }
 
 @media (min-width: 900px) {
-  .nav {
+  .desktopNav {
     display: flex;
   }
 
@@ -124,6 +214,14 @@
   }
 
   .menu {
+    display: none;
+  }
+
+  .link {
+    border-bottom-color: transparent;
+  }
+
+  .drawer {
     display: none;
   }
 }

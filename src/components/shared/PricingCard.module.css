@@ -1,6 +1,6 @@
 .card {
   --card-radius: 24px;
-  padding: clamp(var(--space-6), 5vw, var(--space-10));
+  padding: clamp(var(--space-4), 5vw, var(--space-10));
   border-radius: var(--card-radius);
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: linear-gradient(180deg, rgba(24, 28, 34, 0.9), rgba(12, 14, 20, 0.9));
@@ -10,6 +10,9 @@
   gap: var(--space-4);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
   transition: transform var(--transition-medium), border-color var(--transition-medium), box-shadow var(--transition-medium);
+  min-height: auto;
+  word-break: break-word;
+  hyphens: auto;
 }
 
 .card::after {
@@ -42,15 +45,19 @@
 }
 
 .price {
-  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
   letter-spacing: 0.15em;
   font-family: var(--font-display);
   color: var(--color-text);
+  line-height: 1.2;
 }
 
 .description {
   color: var(--color-muted);
-  font-size: 0.95rem;
+  font-size: clamp(0.9rem, 3vw, 1rem);
+  line-height: 1.5;
+  word-break: break-word;
+  hyphens: auto;
 }
 
 .footnote {
@@ -72,7 +79,10 @@
   position: relative;
   padding-left: var(--space-6);
   color: var(--color-text);
-  font-size: 0.9rem;
+  font-size: clamp(0.9rem, 3vw, 1rem);
+  line-height: 1.5;
+  word-break: break-word;
+  hyphens: auto;
 }
 
 .features li::before {
@@ -93,12 +103,14 @@
 
 @media (max-width: 640px) {
   .card {
-    padding: var(--space-5);
+    padding: var(--space-4) var(--space-4) var(--space-6);
+    gap: var(--space-3);
     text-align: center;
   }
 
   .features li {
     padding-left: 0;
+    text-align: left;
   }
 
   .features li::before {

@@ -2,12 +2,15 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  padding: clamp(var(--space-6), 4vw, var(--space-8));
+  padding: clamp(var(--space-4), 4vw, var(--space-8));
   border-radius: 24px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: linear-gradient(180deg, rgba(16, 22, 30, 0.9), rgba(9, 12, 18, 0.9));
   box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45);
   animation: fadeService 0.6s ease forwards;
+  min-height: auto;
+  word-break: break-word;
+  hyphens: auto;
 }
 
 .card:hover {
@@ -17,15 +20,20 @@
 }
 
 .title {
-  font-size: 1.4rem;
+  font-size: clamp(1.05rem, 4vw, 1.4rem);
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  line-height: 1.25;
+  word-break: break-word;
+  hyphens: auto;
 }
 
 .description {
   color: var(--color-muted);
-  font-size: 1rem;
+  font-size: clamp(0.95rem, 3vw, 1rem);
   line-height: 1.5;
+  word-break: break-word;
+  hyphens: auto;
 }
 
 .includes {
@@ -60,6 +68,8 @@
   border: 1px solid rgba(255, 255, 255, 0.05);
   font-size: 0.95rem;
   color: var(--color-muted-strong);
+  word-break: break-word;
+  hyphens: auto;
 }
 
 @keyframes fadeService {
@@ -75,19 +85,28 @@
 
 @media (max-width: 640px) {
   .card {
-    padding: var(--space-5);
-    text-align: center;
+    padding: var(--space-4) var(--space-4) var(--space-5);
+    gap: var(--space-3);
   }
 
-.includes li {
-  padding-left: 0;
-}
+  .title {
+    line-height: 1.2;
+  }
 
-.includes li::before {
-  display: none;
-}
+  .description {
+    font-size: 0.95rem;
+  }
 
-.bestFor {
-  font-size: 0.9rem;
-}
+  .includes li {
+    padding-left: 0;
+    text-align: left;
+  }
+
+  .includes li::before {
+    display: none;
+  }
+
+  .bestFor {
+    font-size: 0.9rem;
+  }
 }
